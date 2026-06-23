@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Claude Skills 전체 가이드 — claude-skills & gstack</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #171a23;
+    --border: #2a2e3a;
+    --text: #e4e6eb;
+    --muted: #9aa0ad;
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.10);
+    --red-border: rgba(239,68,68,0.4);
+    --code-bg: #0b0d13;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.6;
+    padding: 0 0 80px;
+  }
+  header {
+    padding: 56px 24px 28px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(circle at 50% -20%, rgba(239,68,68,0.12), transparent 60%);
+  }
+  header h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.5px; }
+  header p { color: var(--muted); font-size: 13.5px; margin: 0; }
+  .legend {
+    display: flex; justify-content: center; gap: 22px; margin-top: 16px; font-size: 12.5px; color: var(--muted);
+  }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .sw.red { background: var(--red); }
+  .sw.gray { background: #3a3f4d; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  .repo-h {
+    margin-top: 52px;
+    font-size: 19px;
+    font-weight: 700;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .repo-sub { color: var(--muted); font-size: 12.5px; margin: 8px 0 22px; }
+  .repo-sub a { color: #93c5fd; }
+
+  .domain-block {
+    margin-bottom: 26px;
+  }
+  .domain-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #c8ccd6;
+    margin-bottom: 4px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .count {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .chip {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: #1c1f2a;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .chip.important {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: #fca5a5;
+    font-weight: 600;
+  }
+
+  /* Important skill detail cards */
+  .skill-card {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    border-left: 3px solid var(--red);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 10px 0 16px;
+  }
+  .skill-card .skill-name { font-size: 15px; font-weight: 700; color: #fca5a5; margin-bottom: 4px; }
+  .skill-card .skill-desc { font-size: 13px; color: #d4d4d8; margin-bottom: 10px; }
+  .field-label {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--red); font-weight: 700; margin-bottom: 3px; margin-top: 8px;
+  }
+  .code-block {
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 12px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    color: #d1d5db;
+  }
+  .example {
+    font-size: 12.5px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 7px;
+    padding: 8px 12px;
+    margin-top: 4px;
+  }
+  .example b { color: var(--red); }
+
+  .stage-h {
+    font-size: 13px; font-weight: 700; color: #fca5a5; margin: 28px 0 8px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .stage-h.first { margin-top: 0; }
+
+  .note-box {
+    margin-top: 40px;
+    padding: 16px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .note-box b { color: var(--text); }
+
+  footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top: 56px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Claude Skills 전체 구조 가이드</h1>
+  <p>alirezarezvani/claude-skills (345+ 스킬, 17개 도메인) × garrytan/gstack (23개 역할 + 8개 파워툴)</p>
+  <div class="legend">
+    <span><span class="sw red"></span> 추천 / 중요 (사용법·예시 포함)</span>
+    <span><span class="sw gray"></span> 존재하지만 솔로 개발자 맥락엔 우선순위 낮음</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- =========================================================== -->
+  <!-- CLAUDE-SKILLS                                                -->
+  <!-- =========================================================== -->
+  <div class="repo-h">📦 claude-skills (alirezarezvani)</div>
+  <div class="repo-sub">17개 도메인 · 345+ 스킬 · <a href="https://github.com/alirezarezvani/claude-skills" target="_blank">github.com/alirezarezvani/claude-skills</a></div>
+
+  <!-- Marketing -->
+  <div class="domain-block">
+    <div class="domain-title">marketing-skill <span class="count">(45개, 7개 pod: Content/SEO/CRO/Channels/Growth/Intelligence/Sales)</span></div>
+
+    <div class="skill-card">
+      <div class="skill-name">content-creator (brand_voice_analyzer / seo_optimizer)</div>
+      <div class="skill-desc">브랜드 보이스(격식도·톤·관점) 분석 + SEO 점수화. 15종 콘텐츠 프레임워크 포함.</div>
+      <div class="field-label">사용 방법</div>
+      <div class="code-block">python3 marketing-skill/content-production/scripts/brand_voice_analyzer.py article.txt</div>
+      <div class="field-label">예시</div>
+      <div class="example">Threads 빌드인퍼블릭 글 초안 → <b>"casual / friendly / 1인칭"</b> 보이스 프로필 반환, 이후 콘텐츠 톤 통일에 활용.</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-name">marketing-demand-acquisition (calculate_cac.py)</div>
+      <div class="skill-desc">채널별 CAC 계산, LinkedIn/Google/Meta 벤치마크 대비 효율 비교.</div>
+      <div class="field-label">사용 방법</div>
+      <div class="code-block">python3 marketing-skill/demand-acquisition/scripts/calculate_cac.py --spend 300000 --customers 12</div>
+      <div class="field-label">예시</div>
+      <div class="example">크몽 노출 광고비 30만원, 신규고객 12명 → <b>CAC 25,000원</b> 자동 산출 + 업계 평균 비교.</div>
+    </div>
+
+    <div class="chip-row">
+      <span class="chip">marketing-strategy-pmm (포지셔닝/ICP/배틀카드)</span>
+      <span class="chip">app-store-optimization</span>
+      <span class="chip">social-media-analyzer</span>
+      <span class="chip">campaign-analytics</span>
+      <span class="chip">SEO pod (5)</span>
+      <span class="chip">CRO pod (6)</span>
+      <span class="chip">Channels pod (6)</span>
+      <span class="chip">Growth pod (4)</span>
+      <span class="chip">Intelligence pod (4)</span>
+      <span class="chip">Sales pod (2)</span>
+    </div>
+  </div>
+
+  <!-- Product -->
+  <div class="domain-block">
+    <div class="domain-title">product-team <span class="count">(12~13개)</span></div>
+
+    <div class="skill-card">
+      <div class="skill-name">landing-page-generator</div>
+      <div class="skill-desc">Next.js/React TSX + Tailwind 랜딩페이지를 PAS/AIDA/BAB 카피로 생성. 순수 HTML 아님.</div>
+      <div class="field-label">사용 방법</div>
+      <div class="code-block">Product: DeliVault
+Tagline: 결제~배송 완전 자동화, 5분 셋업
+Target audience: 인디 메이커, 1인 셀러
+Design style: dark-saas
+Copy framework: PAS</div>
+      <div class="field-label">예시</div>
+      <div class="example">Hero→Features→Pricing→FAQ→Testimonials→CTA→Footer 순으로 TSX 7개 생성, SEO 메타 자동 포함.</div>
+    </div>
+
+    <div class="chip-row">
+      <span class="chip">product-manager-toolkit (RICE 우선순위화)</span>
+      <span class="chip">ui-design-system</span>
+      <span class="chip">competitive-teardown</span>
+      <span class="chip">ux-researcher</span>
+      <span class="chip">apple-hig-expert</span>
+      <span class="chip">discovery / roadmap-communicator / code-to-prd 등</span>
+    </div>
+  </div>
+
+  <!-- Engineering -->
+  <div class="domain-block">
+    <div class="domain-title">engineering <span class="count">(기본 32 + POWERFUL 45 = 77개)</span></div>
+
+    <div class="skill-card">
+      <div class="skill-name">skill-security-auditor</div>
+      <div class="skill-desc">외부 스킬 폴더의 악성코드·의심 패턴 스캔. gstack 등 외부 레포 설치 전 안전장치로 사용.</div>
+      <div class="field-label">사용 방법</div>
+      <div class="code-block">python3 engineering/skill-security-auditor/scripts/skill_security_auditor.py ~/.claude/skills/gstack/</div>
+      <div class="field-label">예시</div>
+      <div class="example">gstack 설치 직후 스캔 → 네트워크 호출, eval, 의심 패턴 발견 시 리포트로 경고.</div>
+    </div>
+
+    <div class="chip-row">
+      <span class="chip">senior-architect</span>
+      <span class="chip">cto-advisor (tech_debt_analyzer)</span>
+      <span class="chip">playwright-pro</span>
+      <span class="chip">feature-flags-architect</span>
+      <span class="chip">kubernetes-operator</span>
+      <span class="chip">chaos-engineering</span>
+      <span class="chip">slo-architect</span>
+      <span class="chip">rag-architect</span>
+      <span class="chip">database-designer</span>
+      <span class="chip">agent-designer</span>
+      <span class="chip">+ 30여 개 추가 (POWERFUL 티어)</span>
+    </div>
+  </div>
+
+  <!-- Finance -->
+  <div class="domain-block">
+    <div class="domain-title">finance <span class="count">(2~3개)</span></div>
+
+    <div class="skill-card">
+      <div class="skill-name">saas-metrics-coach (metrics_calculator.py)</div>
+      <div class="skill-desc">MRR, 이탈률, LTV 등 SaaS 핵심 지표 헬스체크.</div>
+      <div class="field-label">사용 방법</div>
+      <div class="code-block">python3 finance/saas-metrics-coach/scripts/metrics_calculator.py --mrr 80000 --customers 200 --churned 3 --json</div>
+      <div class="field-label">예시</div>
+      <div class="example">DeliVault MRR 8만원, 고객 200명, 이탈 3명 → <b>월 이탈률 1.5%</b> + LTV JSON 출력.</div>
+    </div>
+
+    <div class="chip-row">
+      <span class="chip">financial-analyst</span>
+    </div>
+  </div>
+
+  <!-- PM -->
+  <div class="domain-block">
+    <div class="domain-title">project-management <span class="count">(6~9개)</span></div>
+    <div class="chip-row">
+      <span class="chip">senior-pm</span>
+      <span class="chip">scrum-master</span>
+      <span class="chip">jira-expert</span>
+      <span class="chip">confluence-expert</span>
+      <span class="chip">atlassian-admin</span>
+      <span class="chip">atlassian-templates</span>
+    </div>
+  </div>
+
+  <!-- 그 외 도메인 (덜 중요) -->
+  <div class="domain-block">
+    <div class="domain-title">기타 도메인 <span class="count">(1인 솔로 개발자에게는 우선순위 낮음)</span></div>
+    <div class="chip-row">
+      <span class="chip">c-level-advisor (28개, 전체 C-suite 페르소나)</span>
+      <span class="chip">ra-qm (12~14개, ISO 13485 / MDR / FDA 규제)</span>
+      <span class="chip">business-growth (4~5개)</span>
+      <span class="chip">research (8개, 학술 리서치)</span>
+      <span class="chip">research-ops (orchestrator + clinical/finance/market/product research)</span>
+      <span class="chip">business-operations (7개: process-mapper, vendor-management 등)</span>
+      <span class="chip">commercial (8개: pricing-strategist, deal-desk 등)</span>
+      <span class="chip">markdown-html (markdown→인터랙티브 HTML 변환, v2.10 신규)</span>
+    </div>
+  </div>
+
+  <!-- =========================================================== -->
+  <!-- GSTACK                                                       -->
+  <!-- =========================================================== -->
+  <div class="repo-h">⚙️ gstack (Garry Tan)</div>
+  <div class="repo-sub">23개 핵심 스킬 + 8개 파워툴, Think → Plan → Build → Review → Test → Ship → Reflect 순서 · <a href="https://github.com/garrytan/gstack" target="_blank">github.com/garrytan/gstack</a></div>
+
+  <div class="stage-h first">THINK / PLAN</div>
+
+  <div class="skill-card">
+    <div class="skill-name">/office-hours</div>
+    <div class="skill-desc">YC 오피스아워 스타일 인터뷰로 아이디어의 숨은 가정을 캐묻고 재정의. 항상 가장 먼저 실행.</div>
+    <div class="field-label">사용 방법</div>
+    <div class="code-block">인스타그램 DM 챗봇 SaaS를 만들고 싶어
+/office-hours</div>
+    <div class="field-label">예시</div>
+    <div class="example">"캘린더 브리핑 앱"이라 했지만 실제론 <b>"개인 비서 AI"</b>였다는 걸 짚어내고, 가장 좁은 wedge부터 내일 출시하라는 결론을 디자인 문서로 저장.</div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-name">/plan-ceo-review · /plan-eng-review</div>
+    <div class="skill-desc">CEO 관점 스코프 재검토(확장/유지/축소) → 엔지니어링 관점 아키텍처·테스트 매트릭스 확정.</div>
+    <div class="field-label">사용 방법</div>
+    <div class="code-block">/plan-ceo-review
+/plan-eng-review</div>
+    <div class="field-label">예시</div>
+    <div class="example">/office-hours 문서를 읽어서 "이번 스프린트는 wedge 기능만" 결론과 함께 DB 스키마·API 설계까지 이어 작성.</div>
+  </div>
+
+  <div class="chip-row">
+    <span class="chip">/plan-design-review</span>
+    <span class="chip">/design-consultation</span>
+    <span class="chip">/design-shotgun (목업 여러개 생성)</span>
+    <span class="chip">/design-html (목업→프로덕션 HTML)</span>
+    <span class="chip">/plan-devex-review</span>
+    <span class="chip">/devex-review</span>
+    <span class="chip">/autoplan (CEO+디자인+엔지니어링 자동 일괄 실행)</span>
+  </div>
+
+  <div class="stage-h">BUILD / REVIEW</div>
+
+  <div class="skill-card">
+    <div class="skill-name">/review</div>
+    <div class="skill-desc">시니어 엔지니어 관점으로 프로덕션 버그를 찾고 자동 수정까지 제안.</div>
+    <div class="field-label">사용 방법</div>
+    <div class="code-block">/review</div>
+    <div class="field-label">예시</div>
+    <div class="example">DeliVault 결제 코드 푸시 전 실행 → null 체크 누락, race condition 잡아내고 수정 패치 제안.</div>
+  </div>
+
+  <div class="skill-card">
+    <div class="skill-name">/cso (보안 점검)</div>
+    <div class="skill-desc">OWASP Top 10 + STRIDE 위협 모델링.</div>
+    <div class="field-label">사용 방법</div>
+    <div class="code-block">/cso</div>
+    <div class="field-label">예시</div>
+    <div class="example">Creem 결제 연동 부분 실행 → API 키 노출 위험, CSRF 취약점을 STRIDE 카테고리별로 리포트.</div>
+  </div>
+
+  <div class="chip-row">
+    <span class="chip">/codex (OpenAI Codex 세컨드 오피니언)</span>
+    <span class="chip">/investigate (버그 원인 추적)</span>
+    <span class="chip">/benchmark (Claude/GPT/Gemini 크로스 모델 비교)</span>
+  </div>
+
+  <div class="stage-h">TEST</div>
+
+  <div class="skill-card">
+    <div class="skill-name">/qa</div>
+    <div class="skill-desc">실제 브라우저(Playwright)를 열어 클릭하며 버그 발견·수정·회귀테스트 자동 생성.</div>
+    <div class="field-label">사용 방법</div>
+    <div class="code-block">/qa</div>
+    <div class="field-label">예시</div>
+    <div class="example">신규 결제 플로우 배포 후 실행 → 체크아웃 버튼 클릭 흐름을 직접 테스트하며 깨진 리다이렉트 발견.</div>
+  </div>
+
+  <div class="chip-row">
+    <span class="chip">/qa-only (수정 없이 테스트만)</span>
+    <span class="chip">/design-review (디자인 슬롭 검출)</span>
+    <span class="chip">/browse · /connect-chrome (브라우저 자동화)</span>
+  </div>
+
+  <div class="stage-h">SHIP / REFLECT</div>
+
+  <div class="skill-card">
+    <div class="skill-name">/ship · /land-and-deploy</div>
+    <div class="skill-desc">테스트 부트스트랩 → PR → 머지 → 배포 → 프로덕션 헬스체크를 한 흐름으로 처리.</div>
+    <div class="field-label">사용 방법</div>
+    <div class="code-block">/ship
+/land-and-deploy</div>
+    <div class="field-label">예시</div>
+    <div class="example">기능 완성 후 실행 → 빠진 테스트를 자동 생성/채우고, PR 생성부터 배포·헬스체크까지 자동 수행.</div>
+  </div>
+
+  <div class="chip-row">
+    <span class="chip">/canary (단계적 배포)</span>
+    <span class="chip">/document-release / /document-generate</span>
+    <span class="chip">/retro (스프린트 회고)</span>
+    <span class="chip">/learn (세션 간 학습 누적)</span>
+  </div>
+
+  <div class="stage-h">안전장치 / 설정</div>
+
+  <div class="skill-card">
+    <div class="skill-name">/careful · /freeze</div>
+    <div class="skill-desc">rm -rf, force-push 등 위험한 명령 실행 전 확인 강제. 혼자 작업할 때 사고 방지용.</div>
+    <div class="field-label">사용 방법</div>
+    <div class="code-block">/careful
+git push --force origin main</div>
+    <div class="field-label">예시</div>
+    <div class="example">force-push 시도 시 → "되돌릴 수 없습니다, 계속하시겠습니까?" 확인을 강제.</div>
+  </div>
+
+  <div class="chip-row">
+    <span class="chip">/guard · /unfreeze</span>
+    <span class="chip">/setup-browser-cookies</span>
+    <span class="chip">/setup-deploy</span>
+    <span class="chip">/setup-gbrain (세션간 영구 메모리)</span>
+    <span class="chip">/gstack-upgrade</span>
+  </div>
+
+  <div class="note-box">
+    <b>빨간색(추천)으로 표시한 항목</b>은 1인 개발자가 실제 DeliVault/크몽 작업에 바로 적용 가능한 핵심만 골랐습니다. 회색 칩으로 표시한 나머지는 <b>존재하지만</b> 엔터프라이즈 규제(MDR/FDA), 대규모 C-suite 어드바이저리, iOS 전용 QA, GBrain 멀티머신 동기화처럼 현재 작업 스케일을 넘어서는 항목들입니다. 필요할 때 이 목록에서 골라 깊게 파보시면 됩니다.
+  </div>
+
+</div>
+
+<footer>claude-skills (alirezarezvani) · gstack (Garry Tan) 기준 — 2026.06 정리</footer>
+
+</body>
+</html>
